@@ -7,4 +7,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\TeacherComputerRetrieval.Core\TeacherComputerRetrieval.Core.csproj" />
+  </ItemGroup>
+
 </Project>
