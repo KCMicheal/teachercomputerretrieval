@@ -2,7 +2,9 @@
 using TeacherComputerRetrieval.Core.Parsing;
 using TeacherComputerRetrieval.Core.Services.Implementations;
 
-var input = "AB5, BC4, CD8, DC8, DE6, AD5, CE2, EB3, AE7";
+var input = args.Length > 0
+    ? args[0]
+    : "AB5, BC4, CD8, DC8, DE6, AD5, CE2, EB3, AE7";
 
 var routes = InputParser.Parse(input);
 
