@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="TeacherComputerRetrieval.ConsoleApp/TeacherComputerRetrieval.ConsoleApp.csproj" />
+  <Project Path="TeacherComputerRetrieval.Core/TeacherComputerRetrieval.Core.csproj" />
+  <Project Path="TeacherComputerRetrieval.Tests/TeacherComputerRetrieval.Tests.csproj" />
+</Solution>
