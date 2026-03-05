@@ -1,5 +1,3 @@
----
-
 # Teacher Computer Retrieval – NewGlobe Coding Challenge
 
 ## Introduction
