@@ -1,10 +1,11 @@
 ﻿using TeacherComputerRetrieval.Core.Domain;
 using TeacherComputerRetrieval.Core.Parsing;
+using TeacherComputerRetrieval.Core.Services;
 using TeacherComputerRetrieval.Core.Services.Implementations;
 
-var input = args.Length > 0
-    ? args[0]
-    : "AB5, BC4, CD8, DC8, DE6, AD5, CE2, EB3, AE7";
+Console.WriteLine("Enter route map (example: AB5, BC4, CD8):");
+
+var input = Console.ReadLine();
 
 var routes = InputParser.Parse(input);
 
@@ -15,11 +16,68 @@ foreach (var r in routes)
 
 var service = new RouteService(graph);
 
-Console.WriteLine($"Output #1: {service.GetRouteDistance("A-B-C")}");
-Console.WriteLine($"Output #2: {service.GetRouteDistance("A-E-B-C-D")}");
-Console.WriteLine($"Output #3: {service.GetRouteDistance("A-E-D")}");
-Console.WriteLine($"Output #4: {service.CountTripsWithMaxStops("C", "C", 3)}");
-Console.WriteLine($"Output #5: {service.CountTripsWithExactStops("A", "C", 4)}");
-Console.WriteLine($"Output #6: {service.GetShortestDistance("A", "C")}");
-Console.WriteLine($"Output #7: {service.GetShortestCycle("B")}");
-Console.WriteLine($"Output #8: {service.CountRoutesWithMaxDistance("C", "C", 30)}");
+while (true)
+{
+    Console.WriteLine("\nChoose operation:");
+    Console.WriteLine("1 Distance of route");
+    Console.WriteLine("2 Trips with max stops");
+    Console.WriteLine("3 Trips with exact stops");
+    Console.WriteLine("4 Shortest route");
+    Console.WriteLine("5 Routes with distance limit");
+    Console.WriteLine("6 Exit");
+
+    var choice = Console.ReadLine();
+
+    switch (choice)
+    {
+        case "1":
+            Console.WriteLine("Enter route (A-B-C):");
+            Console.WriteLine(service.GetRouteDistance(Console.ReadLine()));
+            break;
+
+        case "2":
+            Console.WriteLine("Start:");
+            var s1 = Console.ReadLine();
+            Console.WriteLine("End:");
+            var e1 = Console.ReadLine();
+            Console.WriteLine("Max Stops:");
+            var ms = int.Parse(Console.ReadLine());
+
+            Console.WriteLine(service.CountTripsWithMaxStops(s1, e1, ms));
+            break;
+
+        case "3":
+            Console.WriteLine("Start:");
+            var s2 = Console.ReadLine();
+            Console.WriteLine("End:");
+            var e2 = Console.ReadLine();
+            Console.WriteLine("Exact Stops:");
+            var es = int.Parse(Console.ReadLine());
+
+            Console.WriteLine(service.CountTripsWithExactStops(s2, e2, es));
+            break;
+
+        case "4":
+            Console.WriteLine("Start:");
+            var s3 = Console.ReadLine();
+            Console.WriteLine("End:");
+            var e3 = Console.ReadLine();
+
+            Console.WriteLine(service.GetShortestDistance(s3, e3));
+            break;
+
+        case "5":
+            Console.WriteLine("Start:");
+            var s4 = Console.ReadLine();
+            Console.WriteLine("End:");
+            var e4 = Console.ReadLine();
+            Console.WriteLine("Max Distance:");
+            var md = int.Parse(Console.ReadLine());
+
+            Console.WriteLine(service.CountRoutesWithMaxDistance(s4, e4, md));
+            break;
+
+        case "6":
+            return;
+    }
+}
